@@ -265,6 +265,58 @@ body.talking .hud,body.talking #talk{display:none!important}
     <div class="chill" aria-hidden="true"></div>
   </div>
 </div>
+<style>
+#dday{position:fixed;inset:0;z-index:22;display:grid;place-items:center;padding:16px;background:rgba(11,10,28,.66)}
+#dday[hidden]{display:none}
+.ck{position:relative;width:min(520px,100%);max-height:calc(100dvh - 32px);overflow:auto;padding:34px 22px 22px;animation:ckIn .45s steps(5)}
+@keyframes ckIn{0%{transform:translateY(30px);opacity:0}60%{transform:rotate(-2deg)}}
+.bells{display:flex;justify-content:space-between;padding:0 46px;margin-bottom:-8px;position:relative;z-index:1}
+.bells i{width:70px;height:34px;background:#ff8fb1;border:4px solid #2a1d10;border-bottom:0;box-shadow:inset 6px 6px 0 #ffc2d4}
+.bells i:first-child{transform:rotate(-14deg)}.bells i:last-child{transform:rotate(14deg)}
+.ring .bells i:first-child{animation:bl .12s steps(2) 6}.ring .bells i:last-child{animation:br .12s steps(2) 6}
+@keyframes bl{50%{transform:rotate(-24deg)}}@keyframes br{50%{transform:rotate(24deg)}}
+.ck-body{position:relative;background:#ff8fb1;border:4px solid #2a1d10;box-shadow:inset 0 0 0 4px #ffc2d4,inset 0 -10px 0 #e86d95,0 8px 0 rgba(0,0,0,.45);padding:18px 18px 22px;clip-path:polygon(16px 0,calc(100% - 16px) 0,100% 16px,100% calc(100% - 16px),calc(100% - 16px) 100%,16px 100%,0 calc(100% - 16px),0 16px)}
+.ck-head{display:flex;justify-content:space-between;align-items:center;margin:0 4px 12px;color:#2a1d10}
+.ck-head b{font:20px/1 Galmuri14,Galmuri11,sans-serif;font-weight:400}
+.ck-head span{font-size:12px;color:#8a2f4a}
+.lcd{background:#14101f;border:4px solid #2a1d10;box-shadow:inset 0 0 0 3px #3a2a4a;padding:18px 16px 16px;text-align:center;color:#ffd6e2;background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 2px,transparent 2px 4px)}
+.pair{margin:0;display:flex;justify-content:center;align-items:center;gap:12px;font-size:18px}
+.pair .rz{color:#ff5a52}.pair .hr{color:#ff9cc0}
+#dd-heart{width:28px;height:24px;image-rendering:pixelated;animation:beat 1s steps(2) infinite}
+@keyframes beat{50%{transform:scale(1.25)}}
+.big{margin:10px 0 2px;font:64px/1 Galmuri14,Galmuri11,sans-serif;color:#ffd23f;text-shadow:0 0 12px rgba(255,210,63,.55),0 4px 0 #c8322c}
+.since{margin:0;font-size:13px;color:#b9a8d8}
+.tick{margin:14px 0 0;display:inline-flex;gap:6px;align-items:baseline;background:#221a33;border:2px solid #3a2a4a;padding:6px 12px;font:18px/1.2 GalmuriMono11,Galmuri11,monospace;color:#5ce1ff}
+.tick small{font-size:12px;color:#b9a8d8}
+.ms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.m{background:#fff7e0;border:3px solid #2a1d10;box-shadow:0 4px 0 #c45a7c;padding:10px 12px;color:#2a1d10}
+.m b{display:block;font:18px/1.2 Galmuri14,Galmuri11,sans-serif;font-weight:400}
+.m span{font-size:13px;color:#7a5a6a}
+.m em{float:right;font-style:normal;color:#c8325c;font-size:14px}
+.ck-x{display:flex;justify-content:center;margin-top:16px}
+.feet{display:flex;justify-content:space-between;padding:0 60px}.feet i{width:26px;height:14px;background:#2a1d10}
+@media(max-width:480px){.big{font-size:48px}.bells{padding:0 26px}.feet{padding:0 40px}.ms{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div id="dday" hidden role="dialog" aria-modal="true" aria-labelledby="dd-t">
+  <div class="ck">
+    <div class="bells"><i></i><i></i></div>
+    <div class="ck-body">
+      <div class="ck-head"><b id="dd-t">D-DAY</b><span>STAFF ROOM CLOCK</span></div>
+      <div class="lcd">
+        <p class="pair"><span class="rz">렌지</span><canvas id="dd-heart" width="7" height="6" aria-label="하트"></canvas><span class="hr">하루</span></p>
+        <p class="big" id="dd-n">D+1</p>
+        <p class="since">2026.03.17 부터 함께한 날</p>
+        <p class="tick"><small>함께한 시간</small><span id="dd-tick">0일 00:00:00</span></p>
+      </div>
+      <div class="ms">
+        <div class="m"><em id="dd-a-l"></em><b id="dd-a"></b><span id="dd-a-d"></span></div>
+        <div class="m"><em id="dd-b-l"></em><b id="dd-b"></b><span id="dd-b-d"></span></div>
+      </div>
+      <div class="ck-x"><button class="btn" id="dd-x" type="button">닫기</button></div>
+    </div>
+    <div class="feet"><i></i><i></i></div>
+  </div>
+</div>
 <div id="dlg" hidden role="dialog" aria-label="캐릭터와 대화">
   <div id="pf"><img id="pt" alt="" width="96" height="128"></div>
   <div class="dbox"><div id="dn"></div><p id="dt" aria-live="polite"></p><span id="more" hidden>▼</span></div>
@@ -595,7 +647,7 @@ box(39.8,0,-.2,46.2,3.2,0,M.stW);box(39.8,0,5,46.2,3.2,5.2,M.stW);box(39.8,0,0,4
 box(41,0,0,45.5,1.9,.5,W6(M.steel,M.steel,M.lock,M.steel,M.steel));
 box(41.5,0,1.0,44.5,.45,1.35,M.wood);
 box(43.5,.72,3.2,44.9,.77,4.0,M.wood);box(44.15,0,3.55,44.25,.72,3.65,M.dark,false);for(const z of[2.9,4.3]){box(44.0,.42,z-.2,44.4,.47,z+.2,M.red);}
-deco(45.99,1.6,1.8,1.6,.8,'w',DM.sched);deco(43,1.7,4.99,.9,1.2,'n',DM.sposter);deco(41.6,2.4,4.99,.5,.5,'n',DM.clock);
+deco(45.99,1.6,1.8,1.6,.8,'w',DM.sched);deco(43,1.7,4.99,.9,1.2,'n',DM.sposter);
 box(40.8,0,4.5,42.3,.9,5,M.wood);box(41.0,.9,4.6,41.5,1.35,4.95,M.black,false);
 deco(40.01,1.1,2.6,1.2,2.2,'e',DM.staff);box(40,0,1.92,40.1,2.28,2.0,glowF,false);box(40,0,3.2,40.1,2.28,3.28,glowF,false);box(40,2.2,1.92,40.1,2.28,3.28,glowF,false);
 const arrowS2=sprite(D.arrow,40.5,2.6,2.6,.35,.31);
@@ -876,6 +928,35 @@ const frM=ph(FRT,1,1);const fw=col(0xe4edf5);
 box(42.5,0,4.4,43.3,1.8,5,[fw,fw,fw,null,fw,frM]);
 box(43.05,.45,4.33,43.12,1.32,4.4,col(0x9aa6b6),false);box(43.05,1.38,4.33,43.12,1.68,4.4,col(0x9aa6b6),false);
 const arrowF=sprite(D.arrow,42.9,2.25,4.6,.3,.27);
+/* staff room clock: real time on the wall + live D-day panel (day 1 = 2026-03-17) */
+const CKC=document.createElement('canvas');CKC.width=CKC.height=24;const ckTex=texOf(CKC);
+function drawWallClock(){const g=CKC.getContext('2d'),d=new Date();g.clearRect(0,0,24,24);
+  for(let y=0;y<24;y++)for(let x=0;x<24;x++){const q=(x-11.5)**2+(y-11.5)**2;if(q<132){g.fillStyle=q>100?'#ff8fb1':q>88?'#2a1d10':'#fff7e0';g.fillRect(x,y,1,1);}}
+  g.fillStyle='#2a1d10';for(let i=0;i<12;i++){const a=i/12*Math.PI*2;g.fillRect(Math.round(11.5+Math.sin(a)*8),Math.round(11.5-Math.cos(a)*8),1,1);}
+  g.fillStyle='#ff5c8a';g.fillRect(11,4,2,2);
+  const hand=(ang,len,c)=>{g.fillStyle=c;for(let k=0;k<=len;k+=.5)g.fillRect(Math.round(11.5+Math.sin(ang)*k-.5),Math.round(11.5-Math.cos(ang)*k-.5),1,1);};
+  hand((d.getHours()%12+d.getMinutes()/60)/12*Math.PI*2,4.5,'#2a1d10');hand(d.getMinutes()/60*Math.PI*2,7,'#c8322c');g.fillStyle='#2a1d10';g.fillRect(11,11,2,2);ckTex.needsUpdate=true;}
+drawWallClock();setInterval(drawWallClock,20000);
+deco(41.6,2.4,4.99,.62,.62,'n',ph(ckTex,1,1,{transparent:true,alphaTest:.5}));
+const arrowC=sprite(D.arrow,41.6,2.86,4.8,.22,.2);
+OBJS.push({n:'시계',btn:'[ 시계 보기 ]',x:41.6,z:4.9,area:'staff',act:()=>openPanel('dday')});
+{const hc=$('#dd-heart').getContext('2d');[[".rr.rr."],["rrrrrrr"],["rrrrrrr"],[".rrrrr."],["..rrr.."],["...r..."]].forEach(([row],y)=>[...row].forEach((c,x)=>{if(c==='r'){hc.fillStyle=(x===1&&y===1)?'#ffd6e2':'#ff5c8a';hc.fillRect(x,y,1,1);}}));}
+const DD0=new Date(2026,2,17);
+const dnum=d=>Math.round((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(2026,2,17))/864e5)+1;
+const fmtD=d=>d.getFullYear()+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+String(d.getDate()).padStart(2,'0');
+const dayOf=n=>new Date(2026,2,17+n-1);
+function updDday(){const now=new Date(),n=dnum(now);$('#dd-n').textContent=n>=1?'D+'+n:'D'+(n-1);
+  const ms=Math.max(0,now-DD0),s=Math.floor(ms/1000),p=v=>String(v).padStart(2,'0');
+  $('#dd-tick').textContent=Math.floor(s/86400)+'일 '+p(Math.floor(s/3600)%24)+':'+p(Math.floor(s/60)%60)+':'+p(s%60);
+  const k=Math.max(100,Math.ceil((n+1)/100)*100),kd=dayOf(k);$('#dd-a').textContent=k+'일';$('#dd-a-d').textContent=fmtD(kd);$('#dd-a-l').textContent=k-n===0?'오늘!':'D-'+(k-n);
+  let y=1;while(dnum(new Date(2026+y,2,17))<=n)y++;const ad=new Date(2026+y,2,17),an=dnum(ad);
+  $('#dd-b').textContent=y+'주년';$('#dd-b-d').textContent=fmtD(ad);$('#dd-b-l').textContent='D-'+(an-n);
+  if(n===dnum(new Date(2026+y-1,2,17))&&y>1){$('#dd-b').textContent=(y-1)+'주년';$('#dd-b-d').textContent=fmtD(now);$('#dd-b-l').textContent='오늘!';}}
+let ddIv=0;
+SFX.alarm=()=>{const t=at();for(let i=0;i<8;i++)tone(t+i*.06,i%2?1760:1480,.05,{type:'square',vol:.035});tone(t+.55,mtof(84),.5,{vol:.07});};
+SFX.ckClick=()=>{const t=at();noise(t,.02,{vol:.15,f:4000,q:3});tone(t+.02,700,.06,{type:'triangle',vol:.04,f2:420});};
+SFX.tick=()=>{noise(at(),.015,{vol:.05,f:5000,q:4});};
+
 OBJS.push({n:'냉장고',btn:'[ 냉장고 열기 ]',x:42.9,z:4.4,area:'staff',act:()=>openPanel('hate')});
 SFX.fridgeOpen=()=>{const t=at();noise(t,.09,{vol:.22,type:'lowpass',f:500});tone(t,70,.5,{vol:.08,f2:60});noise(t+.05,.9,{vol:.04,type:'highpass',f:3000});tone(t+.1,120,1,{type:'triangle',vol:.03});};
 SFX.fridgeClose=()=>{const t=at();tone(t,90,.22,{vol:.25,f2:45});noise(t,.14,{vol:.2,type:'lowpass',f:600});noise(t+.12,.05,{vol:.08,f:2500,q:2});};
@@ -901,11 +982,12 @@ function drawIdArt(){const cv=$('#idart'),g=cv.getContext('2d');const r=(x,y,w,h
   r(5,6,2,3,'#2a1d10');r(11,6,2,3,'#2a1d10');r(5,6,1,1,'#ffffff');r(11,6,1,1,'#ffffff');r(7,11,1,1,'#2a1d10');r(8,12,2,1,'#2a1d10');r(10,11,1,1,'#2a1d10');
   r(3,10,2,1,'#ff5c8a');r(13,10,2,1,'#ff5c8a');r(2,1,3,3,'#ff8fb1');r(13,1,3,3,'#ff8fb1');}
 drawLockerArt();drawIdArt();
-const PANELS={about:{el:about,open:'lockOpen',close:'lockClose',btn:'#ab-x'},dream:{el:$('#dream'),open:'paper',close:'pinTap',btn:'#dr-x'},phone:{el:$('#phone'),open:'notif',close:'lockTap',btn:'#ph-x'},hate:{el:$('#hate'),open:'fridgeOpen',close:'fridgeClose',btn:'#ht-x'}};
+const PANELS={about:{el:about,open:'lockOpen',close:'lockClose',btn:'#ab-x'},dream:{el:$('#dream'),open:'paper',close:'pinTap',btn:'#dr-x'},phone:{el:$('#phone'),open:'notif',close:'lockTap',btn:'#ph-x'},hate:{el:$('#hate'),open:'fridgeOpen',close:'fridgeClose',btn:'#ht-x'},dday:{el:$('#dday'),open:'alarm',close:'ckClick',btn:'#dd-x'}};
 function openPanel(k){if(panel)return;const P2=PANELS[k];panel=k;for(const q in keys)keys[q]=0;drag=null;joy.style.display='none';document.body.classList.add('talking');
   if(k==='about'){const d=about.querySelector('.door');d.style.animation='none';void d.offsetWidth;d.style.animation='';}
+  if(k==='dday'){updDday();clearInterval(ddIv);ddIv=setInterval(()=>{updDday();play('tick');},1000);const c=$('#dday .ck');c.classList.remove('ring');void c.offsetWidth;c.classList.add('ring');}
   P2.el.hidden=false;play(P2.open);$(P2.btn).focus({preventScroll:true});}
-function closePanel(){if(!panel)return;const P2=PANELS[panel];panel=null;P2.el.hidden=true;document.body.classList.remove('talking');play(P2.close);talkCool=performance.now()+450;}
+function closePanel(){if(!panel)return;clearInterval(ddIv);const P2=PANELS[panel];panel=null;P2.el.hidden=true;document.body.classList.remove('talking');play(P2.close);talkCool=performance.now()+450;}
 const openAbout=()=>openPanel('about'),closeAbout=closePanel;
 for(const k in PANELS){const P2=PANELS[k];$(P2.btn).addEventListener('click',e=>{e.stopPropagation();closePanel();});P2.el.addEventListener('click',e=>{if(e.target===P2.el)closePanel();});}
 function interact(t){if(!t)return;if(t.act)t.act();else openTalk(t);}
@@ -1024,7 +1106,7 @@ function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-last
   updAudio();if(FDOOR.open>.08&&fdWas<=.08){play('chime');play('slide');}fdWas=FDOOR.open;
   for(const d of DOORS){const tgt=(d.front&&mode==='intro')?introDoor:(Math.hypot(P.x-d.cx,P.z-d.cz)<d.r?1:0);d.open+=(tgt-d.open)*Math.min(1,dt*(d.front&&mode==='intro'?60:5));d.apply(d);}
   const pulse=.6+.4*Math.sin(now*.005);glowF.color.setRGB(1*pulse+.2,.2*pulse,.27*pulse);portalL.intensity=.5+.4*pulse;
-  arrowS.position.y=2.6+Math.sin(now*.006)*.08;arrowS2.position.y=arrowS.position.y;arrowL.position.y=2.25+Math.sin(now*.006)*.08;arrowB.position.y=2.3+Math.sin(now*.006+1)*.08;arrowF.position.y=2.25+Math.sin(now*.006+2)*.08;
+  arrowS.position.y=2.6+Math.sin(now*.006)*.08;arrowS2.position.y=arrowS.position.y;arrowL.position.y=2.25+Math.sin(now*.006)*.08;arrowB.position.y=2.3+Math.sin(now*.006+1)*.08;arrowF.position.y=2.25+Math.sin(now*.006+2)*.08;arrowC.position.y=2.86+Math.sin(now*.006+3)*.05;
   {const tw=(now%2400)/2400;sparks.forEach((s,i)=>{const p=(tw+i/3)%1,a=Math.sin(p*Math.PI);s.position.set(43.98+Math.cos(i*2.1+now*.0007)*.13,.86+p*.28,3.55+Math.sin(i*2.1+now*.0007)*.18);s.scale.setScalar(.04+.1*a);s.material.opacity=a;});phoneL.intensity=.35+.3*Math.abs(Math.sin(now*.003));scrMat.color.setScalar(.8+.2*Math.abs(Math.sin(now*.004)));}
   const fl2=(now%6100)>5800&&(now%200)<100;DM.neonZ.color.setScalar(fl2?.35:1);
   cam.position.set(P.x,1.6+P.bob,P.z);cam.rotation.set(0,P.yaw,0);updNPC(now);
