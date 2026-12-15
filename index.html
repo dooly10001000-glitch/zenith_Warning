@@ -347,6 +347,8 @@ body.talking .hud,body.talking #talk{display:none!important}
 .ch .tg{display:inline-block;margin-right:8px;padding:1px 7px;background:#2a1d10;color:#ffc93c;font-size:12px;vertical-align:1px}
 #pcr{position:absolute;left:6px;top:6px;background:rgba(42,29,16,.85);color:#fff7e0;font-size:11px;padding:2px 6px}
 #pcr[hidden]{display:none}
+body.shake #dlg,body.shake #gl{animation:shk .6s steps(12)}
+@keyframes shk{8%{transform:translate(-14px,6px)}16%{transform:translate(12px,-8px)}25%{transform:translate(-10px,-6px)}33%{transform:translate(13px,7px)}42%{transform:translate(-12px,4px)}50%{transform:translate(9px,-9px)}58%{transform:translate(-7px,6px)}67%{transform:translate(6px,-4px)}75%{transform:translate(-4px,3px)}84%{transform:translate(3px,-2px)}92%{transform:translate(-1px,1px)}}
 @media (prefers-reduced-motion:reduce){#helmc,.hs{animation:none}}
 @media(max-width:600px){#helm{bottom:200px;right:12px}.tb{font-size:12px;padding:4px 8px}}
 </style>
@@ -891,7 +893,7 @@ let talk=null,near=null,talkCool=0;
 function setPortrait(n){if(pt.dataset.n!==n){pt.dataset.n=n;pt.src=PIMG[n]||PIMG[n.split('_')[0]];pt.alt=n;$('#pcr').hidden=true;}}
 function segs(s){const out=[],re=/\([^)]*\)/g;let i=0,m;while((m=re.exec(s))){if(m.index>i)out.push([s.slice(i,m.index),0]);out.push([m[0],1]);i=m.index+m[0].length;}if(i<s.length)out.push([s.slice(i),0]);return out;}
 function paint(sg,n){dt.textContent='';let left=n;for(const[t,th]of sg){if(left<=0)break;const sp=document.createElement('span');sp.textContent=t.slice(0,left);if(th)sp.className='th';dt.appendChild(sp);left-=t.length;}}
-function say(line){if(line.startsWith('!helmet')){line=line.slice(7);$('#helm').hidden=false;}const fx=line.match(/^\[(\w+)\]/);if(fx){line=line.slice(fx[0].length);play(fx[1]);}const b=line[0]==='*';if(b)line=line.slice(1);const vf=VOICE[talk.n]||500;setPortrait(talk.key);const sg=segs(line),L=line.length;clearInterval(talk.iv);more.hidden=true;talk.typing=true;
+function say(line){let mm;while((mm=line.match(/^!(helmet|shake)/))){line=line.slice(mm[0].length);if(mm[1]==='helmet')$('#helm').hidden=false;else bigShake();}const fx=line.match(/^\[(\w+)\]/);if(fx){line=line.slice(fx[0].length);play(fx[1]);}const b=line[0]==='*';if(b)line=line.slice(1);const vf=VOICE[talk.n]||500;setPortrait(talk.key);const sg=segs(line),L=line.length;clearInterval(talk.iv);more.hidden=true;talk.typing=true;
   const done=()=>{clearInterval(talk.iv);talk.typing=false;paint(sg,L);pf.classList.remove('bob');more.hidden=false;};talk.finish=done;
   if(reduce){done();return;}let k=0;paint(sg,0);talk.iv=setInterval(()=>{k++;paint(sg,k);const chr=line[k-1];if(k%2===1&&chr&&!/[\s.,…~!?()]/.test(chr))play('blip',vf*Math.pow(2,((Math.random()*5)|0)/12));pf.classList.toggle('bob',k%6<3);if(k>=L)done();},34);}
 function openTalk(q){if(!q||talk)return;const key=q.tk||q.n;talk={n:q.n,key,q,step:'first',queue:[],sel:0,after:null};q.talking=true;for(const k in keys)keys[k]=0;drag=null;joy.style.display='none';
@@ -910,7 +912,7 @@ dlg.addEventListener('click',advance);
 $('#tb').addEventListener('click',e=>{e.currentTarget.blur();interact(near);});
 let nearShown=null;
 function updTalk(){let best=null;
-  if(!talk&&!panel&&!trans&&mode==='play'){let bd=9;for(const q of(P.area==='main'?NPCS:[]).concat(OBJS.filter(o=>o.area===P.area))){if(q.notalk)continue;const dx=q.x-P.x,dz=q.z-P.z,d=Math.hypot(dx,dz);if(d>(q.act?1.9:2.1))continue;
+  if(!talk&&!panel&&!trans&&mode==='play'){let bd=9;for(const q of(P.area==='main'?NPCS:[]).concat(OBJS.filter(o=>o.area===P.area&&(!o.on||o.on())))){if(q.notalk)continue;const dx=q.x-P.x,dz=q.z-P.z,d=Math.hypot(dx,dz);if(d>(q.act?1.9:2.1))continue;
     const f=(-Math.sin(P.yaw)*dx-Math.cos(P.yaw)*dz)/d;if(f<.55)continue;if(d<bd){bd=d;best=q;}}}
   near=best;if(best!==nearShown){nearShown=best;talkW.hidden=!best;if(best){$('#tn').textContent=best.n+(coarse?'':' · Enter');$('#tb').textContent=best.btn||'[ 대화하기 ]';}}}
 
@@ -1178,8 +1180,13 @@ NCOL['택시']='#c98a1a';VOICE['택시']=470;
 TALK['택시']={first:'[horn]하루의 집으로 이동하시겠습니까?',ch:[['네',[],'taxi'],['아니오',[]]]};
 TALK['택시_back']={first:'[horn]제니스 버거로 돌아가시겠습니까?',ch:[['네',[],'back'],['아니오',[]]]};
 TALK['렌지_out']={first:['[rev]너같은 여자애가 혼자 가려고 그러냐?','뒤에 타라, 걸어갈 생각은 하지도 말고.'],ch:[
-  ['바이크에 탄다',['!helmet[sparkle]*허리 꽉 붙 잡아라. 자, 네 거 헬멧.'],'bike','멘션으로 이동'],
-  ['아녜요! 하루... 정말로 혼자서 갈 수 있어요!',['[huff]... 억지로 타라곤 하지 않을게.','그래도 조금만 더 생각해봐라.'],null,'이동 취소']]};
+  ['바이크에 탄다',['!helmet[sparkle]*허리 꽉 붙 잡아라. 자, 네 거 헬멧.'],'bike'],
+  ['아녜요! 하루... 정말로 혼자서 갈 수 있어요!',['[huff]... 억지로 타라곤 하지 않을게.','그래도 조금만 더 생각해봐라.']]]};
+TALK['렌지_apt']={first:['[rev]... 그냥 지나가는 길이었다.','군소리 말고 얼른 타'],ch:[
+  ['에~? 렌지 선베, 저랑 반대편 지역에서 살잖아요!',['!shake[shock]*!!!','!helmet[sparkle]*나... 나도 여기 근처거든?!'],'bikeBack'],
+  ['일하러 가기 싫어요오... 하루, 땡떙이 칠래!',['[sweat]...','[huff]어른답지 못하게 뭐냐 그게. 뭐, 됐나.']]]};
+PIMG['렌지_apt']=PIMG['렌지_out'];
+OBJS.push({n:'렌지',btn:'[ 대화하기 ]',x:205.0,z:19.3,area:'apt',on:()=>aptVeh==='bike',act:()=>openTalk({n:'렌지',tk:'렌지_apt'})});
 OBJS.push({n:'택시',btn:'[ 택시 타기 ]',x:10.2,z:17.55,area:'main',act:()=>openTalk({n:'택시',tk:'택시'})},
   {n:'택시',btn:'[ 택시 타기 ]',x:214.2,z:19.35,area:'apt',act:()=>openTalk({n:'택시',tk:'택시_back'})});
 SFX.horn=()=>{const t=at();tone(t,440,.12,{type:'square',vol:.05});tone(t+.16,440,.18,{type:'square',vol:.05});tone(t,554,.12,{type:'square',vol:.03});tone(t+.16,554,.18,{type:'square',vol:.03});};
@@ -1242,6 +1249,7 @@ function drawBike(t){const x0=56,b=Math.round(Math.sin(t*.03)*.7),a=n=>n+b,SK='#
    R2(cx-5,cy-6,4,2,'#ffd0e0');R2(cx-1,cy-8,2,9,'#ffffff');R2(cx+3,cy-3,6,5,'#3a2a4a');R2(cx+4,cy-2,2,1,'#c9a8e8');R2(cx-5,cy+1,3,2,'#ff3b6b');R2(cx-4,cy+3,1,1,'#ff3b6b');
    R2(cx+2,cy+3,6,4,SK);R2(cx+6,cy+4,1,1,'#ff9aa8');R2(cx+3,cy+4,2,1,'#2a1d1a');}}
 const BTALK=[[600,'h','와아~ 바람 시원해요!'],[2000,'r','꽉 잡으라고 했지.'],[3400,'h','에헤헤, 꽉 잡고 있어요~'],[4800,'r','...거의 다 왔다.']];
+const BTALK_BACK=[[600,'h','렌지 선배 집, 진짜 이 근처예요~?'],[2000,'r','...시끄러. 꽉 잡기나 해.'],[3400,'h','네에~ 꽉!'],[4800,'r','...늦으면 둘 다 혼난다.']];
 const bubH=$('#bh'),bubR=$('#br');
 function trSound(kind){if(!AU.ctx||!AU.on||AU.ctx.state!=='running')return null;const c=AU.ctx,t=c.currentTime,g=c.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(kind==='bike'?.09:.06,t+.6);g.connect(AU.sfx);
   const o=c.createOscillator();o.type='sawtooth';o.frequency.value=kind==='bike'?62:48;const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=kind==='bike'?520:260;
@@ -1254,16 +1262,18 @@ function travel(kind,dest){if(TR.on)return;Object.assign(TR,{on:true,kind,dest,t
   $('#tcap').textContent=dest==='apt'?'하루의 멘션으로 이동 중':'제니스 버거로 돌아가는 중';trEl.classList.toggle('bike',kind==='bike');trEl.hidden=false;trEl.classList.remove('out');
   bubH.hidden=bubR.hidden=true;play(kind==='bike'?'rev':'carDoor');TR.snd=trSound(kind);requestAnimationFrame(trStep);}
 function trStep(now){if(!TR.on)return;const t=now-TR.t0;drawScene(t);if(TR.kind==='bike'){drawBike(t);
-    let cur=null;for(const b of BTALK)if(t>=b[0]&&t<b[0]+1300)cur=b;bubH.hidden=!(cur&&cur[1]==='h');bubR.hidden=!(cur&&cur[1]==='r');if(cur)(cur[1]==='h'?bubH:bubR).textContent=cur[2];}
+    let cur=null;for(const b of(TR.dest==='apt'?BTALK:BTALK_BACK))if(t>=b[0]&&t<b[0]+1300)cur=b;bubH.hidden=!(cur&&cur[1]==='h');bubR.hidden=!(cur&&cur[1]==='r');if(cur)(cur[1]==='h'?bubH:bubR).textContent=cur[2];}
   else{drawTaxi(t);bubH.hidden=!(((t/1400)|0)%2===0&&t>700);bubH.textContent='흐흥~ 흥흥~♪';bubR.hidden=true;}
   $('#tbar').style.width=Math.min(100,t/TR.dur*100)+'%';if(t>=TR.dur){arrive();return;}requestAnimationFrame(trStep);}
 function arrive(){TR.on=false;if(TR.snd)TR.snd.stop();TR.snd=null;
   if(TR.dest==='apt'){aptVeh=TR.kind;Object.assign(P,TR.kind==='bike'?{x:207.6,z:18.4}:{x:210.6,z:18.6},{yaw:0,h:0,area:'apt'});}
-  else Object.assign(P,{x:10.2,z:16.3,yaw:0,h:0,area:'main'});
+  else Object.assign(P,TR.kind==='bike'?{x:18.8,z:16.2}:{x:10.2,z:16.3},{yaw:0,h:0,area:'main'});
   VEH.aptBike.visible=aptVeh==='bike';aptRenji.visible=aptVeh==='bike';setEnv(P.area);curZone='';
   play(TR.kind==='bike'?'rev':'carDoor');trEl.classList.add('out');setTimeout(()=>{trEl.hidden=true;document.body.classList.remove('talking');},450);}
 trEl.addEventListener('click',()=>{if(TR.on&&performance.now()-TR.t0>1200)TR.t0=performance.now()-TR.dur;});
-function doAct(a){if(a==='taxi')travel('taxi','apt');else if(a==='bike')travel('bike','apt');else if(a==='back')travel('taxi','main');}
+function doAct(a){if(a==='taxi')travel('taxi','apt');else if(a==='bike')travel('bike','apt');else if(a==='back')travel('taxi','main');else if(a==='bikeBack')travel('bike','main');}
+function bigShake(){play('thud');try{navigator.vibrate&&navigator.vibrate([90,40,140]);}catch(e){}if(reduce)return;document.body.classList.remove('shake');void document.body.offsetWidth;document.body.classList.add('shake');setTimeout(()=>document.body.classList.remove('shake'),650);}
+SFX.thud=()=>{const t=at();tone(t,70,.35,{vol:.3,f2:40});noise(t,.25,{vol:.25,type:'lowpass',f:500});};
 const aptRenji=sprite(sdTex(CH['렌지_out'],0,0),205.0,2.0/2-2.0*3/46,19.3,2.0*32/46,2.0);aptRenji.material.color.set(0xe8dcea);aptRenji.visible=false;
 COL.push({x0:204.8,z0:19.1,x1:205.2,z1:19.5,on:()=>aptVeh==='bike'});
 
