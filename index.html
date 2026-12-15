@@ -1381,8 +1381,8 @@ const RDOOR=canvasOf(96,128,(r,g)=>{r(14,6,68,116,'#5a6474');r(18,10,60,112,'#7a
   r(26,20,30,14,'#f4f4f0');ptext(g,'205',41,20,'#2a2a30',10,'Galmuri9','center');r(58,22,16,8,'#ffd6e2');r(58,22,16,1,'#ff8fb1');ptext(g,'天城',66,21,'#8a2f4a',7,'Galmuri7','center');
   r(6,118,84,8,'#ff8fb1');r(8,119,80,6,'#ffb8d0');}).toDataURL();
 PIMG['현관문']=RDOOR;NCOL['현관문']='#7a8aa0';VOICE['현관문']=640;
-TALK['현관문_out']={first:'[keys]205호 · 天城',ch:[['들어가기',[],'enterRoom'],['나가기',[]]]};
-TALK['현관문_in']={first:'[keys]205호 현관문',ch:[['나가기',[],'exitRoom'],['머무르기',[]]]};
+TALK['현관문_out']={first:'[keys]들어가시겠습니까?',ch:[['들어가기',[],'enterRoom'],['나가기',[]]]};
+TALK['현관문_in']={first:'[keys]나가시겠습니까?',ch:[['나가기',[],'exitRoom'],['머무르기',[]]]};
 OBJS.push({n:'현관문',btn:'[ 현관문 ]',x:218.35,z:9.0,area:'apt',on:()=>P.h>2.2,act:()=>openTalk({n:'현관문',tk:'현관문_out'})},
   {n:'현관문',btn:'[ 현관문 ]',x:301.65,z:0,area:'room',act:()=>openTalk({n:'현관문',tk:'현관문_in'})});
 SFX.keys=()=>{const t=at();for(let i=0;i<5;i++)tone(t+i*.05+Math.random()*.02,2400+Math.random()*1800,.08,{type:'triangle',vol:.025});};
