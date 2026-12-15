@@ -12,7 +12,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://dooly10001000-glitch.github.io/zenith_Warning/thumb.jpg">
 <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAxklEQVR4XmNgGAUjHTASCgBreZH/hNTgA0cfvsFrBxMlhlMDYLgO3cdrG80osie4/hSKfvQQGfAQYIE5D+ZzdB+Lh/SBlbxcU0RSSMD0rWVA1RdcfwqcpmAhMeAhwIjL54QAuSEDA7C0MeAhAE8DLQqE/IwGzkDjllR9aGDwhMBkoa8kBgFlwAaqffCEQE7GY8q8RCYY8BAYdQC8HKhN0yAzFskDg6YkhLcHyK0TSAUwnw+e2hDdB5S2AQmBQdciGgWjYBQAAG1dMuyz2tm0AAAAAElFTkSuQmCC">
-<meta name="claude:search" content="A personal website built as a walkable pixel-art fast-food burger restaurant called Zenith Bugger, seen in first person. It opens late at night on a street with a glowing neon sign, the automatic glass doors slide open and light floods the screen. Inside, visitors walk with the arrow keys or by dragging on a phone past the order counter, menu boards, kitchen, dining tables, window seats, restroom and back alley, a red staff door leads to another area like a game level, a taxi and a black motorbike out front carry you, through a pixel-art loading ride, to a two-storey Japanese apartment at dawn whose stairs you can climb to room 205, where the front door opens into Haru's cozy pink-and-white one-room flat with a kitchenette, unit bath, bed and window, and six pixel-art chibi staff members work at the counter, grill, fryer, assembly line, drink station and dining floor; walking up to one shows a talk button that opens a visual-novel style dialogue box with a pixel portrait, typed lines with chiptune voice blips and two choices; a synthesized lounge jazz loop plays while inside the shop.">
+<meta name="claude:search" content="A personal website built as a walkable pixel-art fast-food burger restaurant called Zenith Bugger, seen in first person. It opens late at night on a street with a glowing neon sign, the automatic glass doors slide open and light floods the screen. Inside, visitors walk with the arrow keys or by dragging on a phone past the order counter, menu boards, kitchen, dining tables, window seats, restroom and back alley, a red staff door leads to another area like a game level, a taxi and a black motorbike out front carry you, through a pixel-art loading ride, to a two-storey Japanese apartment at dawn whose stairs you can climb to room 205, where the front door opens into Haru's cozy pink-and-white one-room flat with a kitchenette, unit bath, bed, window and a sparkling pink phone holding a commission art album that opens full screen, and six pixel-art chibi staff members work at the counter, grill, fryer, assembly line, drink station and dining floor; walking up to one shows a talk button that opens a visual-novel style dialogue box with a pixel portrait, typed lines with chiptune voice blips and two choices; a synthesized lounge jazz loop plays while inside the shop.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
 <style>
 :root{color-scheme:dark;--night:#0b0a1c;--cream:#fff1d0;--hz:#ffc93c;--red:#c8322c;--ink:#2a1d10}
@@ -230,6 +230,38 @@ body.talking .hud,body.talking #talk{display:none!important}
   </div>
   <button class="btn" id="ph-x" type="button">닫기</button>
 </div>
+<div id="memo" hidden role="dialog" aria-modal="true" aria-labelledby="mm-t">
+  <div class="ph">
+    <div class="ph-scr">
+      <div class="ph-bar"><span id="mm-clock">05:30</span><span class="ph-isl"></span><span>▮▮▮ 76%</span></div>
+      <header class="ph-head"><b id="mm-t">Memory</b><span>COMMISSION ALBUM ✦</span><i class="tw a"></i><i class="tw b"></i><i class="tw c"></i></header>
+      <div class="ph-list mm-grid" id="mm-list"></div>
+      <p class="ph-hint">사진을 누르면 크게 볼 수 있어요</p>
+    </div>
+    <div class="ph-chain"><i></i><i></i><i></i></div>
+  </div>
+  <button class="btn" id="mm-x" type="button">닫기</button>
+</div>
+<div id="lb" hidden role="dialog" aria-modal="true" aria-label="그림 크게 보기" tabindex="-1"><figure><img id="lb-img" alt="" decoding="async"><figcaption id="lb-cap"></figcaption></figure><p>한 번 더 누르면 닫혀요</p></div>
+<style>
+#memo{position:fixed;inset:0;z-index:22;display:grid;place-items:center;align-content:center;gap:14px;padding:16px;background:rgba(11,10,28,.66)}
+#memo[hidden],#lb[hidden]{display:none}
+#memo .ph-scr{background:#fff6f9;color:#5a2a3c}#memo .ph-bar{color:#8a4a62}
+#memo .ph-head{background:linear-gradient(#ffd6e2,#fff6f9);border-bottom-color:#ff8fb1}#memo .ph-head b{color:#d6587f}#memo .ph-head span{color:#e8708e}
+#memo .ph-hint{color:#b0607c;border-top-color:#ffd6e2}
+.mm-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.mm{display:block;width:100%;margin:0;padding:6px 6px 0;background:#fff;border:3px solid #ff8fb1;box-shadow:0 4px 0 #f4b9c9;font:inherit;color:inherit;cursor:zoom-in}
+.mm img{display:block;width:100%;aspect-ratio:1;object-fit:contain;background:#fffaf7;image-rendering:auto}
+.mm span{display:block;padding:5px 2px 6px;font-size:13px;color:#d6587f;text-align:right}
+.mm:hover,.mm:focus-visible{transform:translateY(-2px);border-color:#ffd23f;outline:none}
+.mm:active{transform:translateY(2px);box-shadow:0 2px 0 #f4b9c9}
+#lb{position:fixed;inset:0;z-index:40;display:grid;place-items:center;align-content:center;gap:10px;padding:12px;background:rgba(11,10,28,.94);cursor:zoom-out;outline:none}
+#lb figure{margin:0;display:grid;justify-items:center;gap:10px}
+#lb img{display:block;width:min(calc(100vw - 32px),calc((100dvh - 104px) * var(--ar,1)),var(--w,1600px));height:auto;aspect-ratio:var(--ar,1);background:#fffaf7;border:4px solid #fff1d0;box-shadow:0 8px 0 rgba(0,0,0,.45);image-rendering:auto;animation:lbIn .25s steps(3)}
+@keyframes lbIn{from{transform:scale(.85);opacity:0}}
+#lb figcaption{font:18px/1.2 Galmuri11,sans-serif;color:#ffd6e2}
+#lb p{margin:0;font-size:12px;color:#b9a8d8}
+</style>
 <style>
 #hate{position:fixed;inset:0;z-index:22;display:grid;place-items:center;padding:16px;background:rgba(11,10,28,.66)}
 #hate[hidden]{display:none}
@@ -1074,7 +1106,14 @@ function drawIdArt(){const cv=$('#idart'),g=cv.getContext('2d');const r=(x,y,w,h
   r(5,6,2,3,'#2a1d10');r(11,6,2,3,'#2a1d10');r(5,6,1,1,'#ffffff');r(11,6,1,1,'#ffffff');r(7,11,1,1,'#2a1d10');r(8,12,2,1,'#2a1d10');r(10,11,1,1,'#2a1d10');
   r(3,10,2,1,'#ff5c8a');r(13,10,2,1,'#ff5c8a');r(2,1,3,3,'#ff8fb1');r(13,1,3,3,'#ff8fb1');}
 drawLockerArt();drawIdArt();
-const PANELS={about:{el:about,open:'lockOpen',close:'lockClose',btn:'#ab-x'},dream:{el:$('#dream'),open:'paper',close:'pinTap',btn:'#dr-x'},phone:{el:$('#phone'),open:'notif',close:'lockTap',btn:'#ph-x'},hate:{el:$('#hate'),open:'fridgeOpen',close:'fridgeClose',btn:'#ht-x'},dday:{el:$('#dday'),open:'alarm',close:'ckClick',btn:'#dd-x'}};
+const PANELS={about:{el:about,open:'lockOpen',close:'lockClose',btn:'#ab-x'},dream:{el:$('#dream'),open:'paper',close:'pinTap',btn:'#dr-x'},phone:{el:$('#phone'),open:'notif',close:'lockTap',btn:'#ph-x'},hate:{el:$('#hate'),open:'fridgeOpen',close:'fridgeClose',btn:'#ht-x'},dday:{el:$('#dday'),open:'alarm',close:'ckClick',btn:'#dd-x'},memo:{el:$('#memo'),open:'notif',close:'lockTap',btn:'#mm-x'}};
+const MM=['완콩','밥풀','야스케','뱌올','성게','박좋사','열심햄','열심햄','열심햄','열심햄','네모','진또리','진또리','혜묘','혜묘','유령이다'],MMD=[[1045,1440],[1600,1131],[1292,1600],[1000,800],[600,600],[1600,1200],[1600,1380],[1600,702],[1600,1156],[1100,1100],[1600,1600],[820,820],[820,820],[1000,1000],[1000,1000],[975,803]],mmP=i=>String(i+1).padStart(2,'0');
+$('#mm-list').innerHTML=MM.map((n,i)=>`<button class="mm" type="button" data-i="${i}"><img src="memory/${mmP(i)}_t.webp" alt="커미션 그림 ${i+1}" loading="lazy" decoding="async"><span>©${n}님</span></button>`).join('');
+const lb=$('#lb'),lbImg=$('#lb-img');let lbOn=false;
+function openLB(i){const[w,h]=MMD[i];lbImg.dataset.i=i;lbImg.style.setProperty('--ar',w/h);lbImg.style.setProperty('--w',w+'px');lbImg.src=`memory/${mmP(i)}_t.webp`;lbImg.alt=`커미션 그림 ${i+1}, ©${MM[i]}님`;$('#lb-cap').textContent=`©${MM[i]}님`;
+  const big=new Image();big.onload=()=>{if(lbOn&&lbImg.dataset.i==i)lbImg.src=big.src;};big.src=`memory/${mmP(i)}.webp`;lb.hidden=false;lbOn=true;play('pinTap');lb.focus({preventScroll:true});}
+function closeLB(){if(!lbOn)return;lbOn=false;lb.hidden=true;play('lockTap');const b=$(`#mm-list .mm[data-i="${lbImg.dataset.i}"]`);if(b)b.focus({preventScroll:true});}
+$('#mm-list').addEventListener('click',e=>{const b=e.target.closest('.mm');if(b){e.stopPropagation();openLB(+b.dataset.i);}});lb.addEventListener('click',e=>{e.stopPropagation();closeLB();});
 function openPanel(k){if(panel)return;const P2=PANELS[k];panel=k;for(const q in keys)keys[q]=0;drag=null;joy.style.display='none';document.body.classList.add('talking');
   if(k==='about'){const d=about.querySelector('.door');d.style.animation='none';void d.offsetWidth;d.style.animation='';}
   if(k==='dday'){updDday();clearInterval(ddIv);ddIv=setInterval(()=>{updDday();play('tick');},1000);const c=$('#dday .ck');c.classList.remove('ring');void c.offsetWidth;c.classList.add('ring');}
@@ -1340,7 +1379,7 @@ COL.push({x0:204.8,z0:19.1,x1:205.2,z1:19.5,on:()=>aptVeh==='bike'});
   for(const dx of[-.42,.42]){const lg=new T.Mesh(new T.CylinderGeometry(.13,.15,.68,10),pm);lg.position.set(301.6+dx,.34,5.0);scene.add(lg);}
   COL.push({x0:301.0,z0:4.62,x1:302.2,z1:5.38});
   const st=new T.Mesh(new T.CylinderGeometry(.2,.2,.45,14),new T.MeshPhongMaterial({map:RT.stripe,shininess:0,specular:0}));st.position.set(301.6,.225,5.7);scene.add(st);COL.push({x0:301.42,z0:5.52,x1:301.78,z1:5.88});}
- box(301.35,.72,4.85,301.5,.8,4.98,RM.white,false);box(301.75,.72,4.9,302.0,.76,5.15,RM.pinkD,false);box(301.8,.76,4.95,301.95,.84,5.1,col(0xfff1d0),false);
+ box(301.13,.72,4.8,301.28,.8,4.93,RM.white,false);box(301.75,.72,4.9,302.0,.76,5.15,RM.pinkD,false);box(301.8,.76,4.95,301.95,.84,5.1,col(0xfff1d0),false);
  box(300,0,4.0,300.45,.75,5.7,RM.pink);deco(300.455,.38,4.85,1.68,.74,'e',ph(mk(34,15,r=>{r(0,0,34,15,'#f4b9c9');for(const x of[1,12,23]){r(x+1,2,9,13,'#f9d1dc');r(x+2,1,7,1,'#f9d1dc');r(x+5,8,1,2,'#e8708e');}})));
  box(300.08,.75,4.3,300.38,.98,4.6,RM.pink,false);deco(300.385,.86,4.45,.26,.2,'e',ph(mk(8,6,r=>{r(0,0,8,6,'#ff8fb1');r(1,1,6,3,'#ffffff');r(2,2,4,1,'#7fb8e8');})));
  const PO=[RP(16,20,(r,g)=>{r(0,0,16,20,'#ffe0ea');r(0,0,16,1,'#ff8fb1');r(5,4,2,6,'#ffffff');r(9,4,2,6,'#ffffff');r(6,5,1,4,'#ffb8cc');r(10,5,1,4,'#ffb8cc');r(4,9,8,7,'#ffffff');r(6,11,1,1,'#2a1d10');r(9,11,1,1,'#2a1d10');r(7,13,2,1,'#ff8fb1');r(10,8,3,2,'#ff5c8a');}),
@@ -1388,6 +1427,13 @@ OBJS.push({n:'현관문',btn:'[ 현관문 ]',x:218.35,z:9.0,area:'apt',on:()=>P.
 SFX.keys=()=>{const t=at();for(let i=0;i<5;i++)tone(t+i*.05+Math.random()*.02,2400+Math.random()*1800,.08,{type:'triangle',vol:.025});};
 SFX.doorIn=()=>{const t=at();noise(t,.05,{vol:.25,f:3200,q:4});tone(t+.08,180,.5,{type:'sawtooth',vol:.02,f2:240});tone(t+.55,110,.2,{vol:.22,f2:55});noise(t+.55,.12,{vol:.18,type:'lowpass',f:700});};
 
+/* Haru's pink phone on the room table (Memory album) */
+{const pk=col(0xff8fb1),pkD=col(0xd6587f);box(301.42,.725,4.98,301.62,.743,5.32,[pkD,pkD,pk,null,pkD,pkD],false);box(301.45,.743,4.96,301.51,.75,5.0,M.dark,false);}
+const PSCR2=mk(16,28,r=>{r(0,0,16,28,'#2a1d10');r(1,1,14,26,'#fff6f9');r(1,1,14,2,'#ffd6e2');r(5,1,6,1,'#2a1d10');r(2,4,9,2,'#d6587f');const c=['#e8453c','#ffb8cc','#7a5a8e','#ff8fb1','#c8322c','#f49ab4'];for(let k=0;k<6;k++){const x=2+(k%2)*6,y=8+((k/2)|0)*6;r(x,y,5,5,'#ffffff');r(x+1,y+1,3,3,c[k]);}});
+const scr2=bas(PSCR2,{transparent:false});deco(301.52,.7445,5.15,.17,.31,'u',scr2);
+const sparks2=[0,1,2].map(()=>{const s=sprite(SPK,301.52,.9,5.15,.12,.12);s.material.depthWrite=false;s.renderOrder=4;return s;});
+const phoneL2=L(301.52,.95,5.15,0xffb8d0,.5,2.2);
+OBJS.push({n:'핑크 폰',btn:'[ 휴대폰 보기 ]',x:301.52,z:5.15,area:'room',act:()=>{const d=new Date();$('#mm-clock').textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');openPanel('memo');}});
 /* ---------- build merged meshes ---------- */
 for(const[m,b]of BK){const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(b.p,3));g.setAttribute('normal',new T.Float32BufferAttribute(b.n,3));
   g.setAttribute('uv',new T.Float32BufferAttribute(b.u,2));g.setIndex(b.i);scene.add(new T.Mesh(g,m));}
@@ -1421,6 +1467,7 @@ function hit(x,z,h=0){for(const c of COL){if(c.door&&c.door.open>.6)continue;if(
   if((x-nx)*(x-nx)+(z-nz)*(z-nz)<R*R)return true;}return false;}
 const KM={ArrowUp:'u',KeyW:'u',ArrowDown:'d',KeyS:'d',ArrowLeft:'l',KeyA:'l',ArrowRight:'r',KeyD:'r',PageUp:'pu',KeyR:'pu',PageDown:'pd',KeyF:'pd'};
 addEventListener('keydown',e=>{if(mode==='intro'&&(e.key==='Escape'||e.key==='Enter'||e.key===' ')){e.preventDefault();skip();return;}
+  if(lbOn){if(e.key==='Escape'||e.key==='Enter'||e.key===' '){e.preventDefault();if(!e.repeat)closeLB();}return;}
   if(panel){if(e.key==='Escape'||((e.key==='Enter'||e.key===' ')&&!(e.target.closest&&e.target.closest('button,a')))){e.preventDefault();closePanel();}return;}
   if(talk){e.preventDefault();if(e.repeat)return;if(talk.step==='choices'){const n=TALK[talk.key].ch.length;if(e.key==='ArrowUp'||e.key==='ArrowLeft')mark((talk.sel+n-1)%n);else if(e.key==='ArrowDown'||e.key==='ArrowRight')mark((talk.sel+1)%n);else if(e.key==='1'||e.key==='2')choose(+e.key-1);else if(e.key==='Enter'||e.key===' ')choose(talk.sel);}else if(e.key==='Enter'||e.key===' ')advance();return;}
   if(near&&mode==='play'&&(e.key==='Enter'||e.key===' ')&&!e.repeat&&performance.now()>talkCool&&!(e.target.closest&&e.target.closest('button'))){e.preventDefault();interact(near);return;}
@@ -1515,7 +1562,8 @@ function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-last
   for(const d of DOORS){const tgt=(d.front&&mode==='intro')?introDoor:(Math.hypot(P.x-d.cx,P.z-d.cz)<d.r?1:0);d.open+=(tgt-d.open)*Math.min(1,dt*(d.front&&mode==='intro'?60:5));d.apply(d);}
   const pulse=.6+.4*Math.sin(now*.005);glowF.color.setRGB(1*pulse+.2,.2*pulse,.27*pulse);portalL.intensity=.5+.4*pulse;
   arrowS.position.y=2.6+Math.sin(now*.006)*.08;arrowS2.position.y=arrowS.position.y;arrowL.position.y=2.25+Math.sin(now*.006)*.08;arrowB.position.y=2.3+Math.sin(now*.006+1)*.08;arrowF.position.y=2.25+Math.sin(now*.006+2)*.08;arrowC.position.y=2.86+Math.sin(now*.006+3)*.05;
-  {const tw=(now%2400)/2400;sparks.forEach((s,i)=>{const p=(tw+i/3)%1,a=Math.sin(p*Math.PI);s.position.set(43.98+Math.cos(i*2.1+now*.0007)*.13,.86+p*.28,3.55+Math.sin(i*2.1+now*.0007)*.18);s.scale.setScalar(.04+.1*a);s.material.opacity=a;});phoneL.intensity=.35+.3*Math.abs(Math.sin(now*.003));scrMat.color.setScalar(.8+.2*Math.abs(Math.sin(now*.004)));}
+  {const tw=(now%2400)/2400;sparks.forEach((s,i)=>{const p=(tw+i/3)%1,a=Math.sin(p*Math.PI);s.position.set(43.98+Math.cos(i*2.1+now*.0007)*.13,.86+p*.28,3.55+Math.sin(i*2.1+now*.0007)*.18);s.scale.setScalar(.04+.1*a);s.material.opacity=a;});phoneL.intensity=.35+.3*Math.abs(Math.sin(now*.003));scrMat.color.setScalar(.8+.2*Math.abs(Math.sin(now*.004)));
+   sparks2.forEach((s,i)=>{const p=(tw+i/3)%1,a=Math.sin(p*Math.PI);s.position.set(301.52+Math.cos(i*2.1+now*.0007)*.13,.815+p*.28,5.15+Math.sin(i*2.1+now*.0007)*.18);s.scale.setScalar(.04+.1*a);s.material.opacity=a;});phoneL2.intensity=phoneL.intensity;scr2.color.copy(scrMat.color);}
   const fl2=(now%6100)>5800&&(now%200)<100;DM.neonZ.color.setScalar(fl2?.35:1);
   if(talk||levelTo||mode!=='play'){P.pitch+=(0-P.pitch)*Math.min(1,dt*(talk?5:8));if(Math.abs(P.pitch)<.002){P.pitch=0;levelTo=false;}}
   cam.position.set(P.x,1.6+P.bob+P.h,P.z);cam.rotation.set(P.pitch,P.yaw,0);cam.updateMatrixWorld();for(const b of BILL){if(b.userData.screen)b.quaternion.copy(cam.quaternion);else b.rotation.y=P.yaw;}
